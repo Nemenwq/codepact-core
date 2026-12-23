@@ -562,3 +562,22 @@ test("CLI --summary prints only the single-line counts summary", (t) => {
 		assert.match(conflict.stderr, /--summary cannot be combined/)
 	}
 })
+
+test("--out files end with exactly one newline for JSON and Markdown outputs", () => {
+	const dir = mkdtempSync(join(tmpdir(), "codepact-newline-"))
+	try {
+		const outJson = join(dir, "report.json")
+		spawnSync(process.execPath, [cli, "--json", "--out", outJson, cleanExample], { encoding: "utf8" })
+		const jsonContent = readFileSync(outJson, "utf8")
+		assert.equal(jsonContent.at(-1), "\n", "JSON output file must end with a newline")
+		assert.notEqual(jsonContent.at(-2), "\n", "JSON output file must not end with a blank line")
+
+		const outMarkdown = join(dir, "registry.md")
+		spawnSync(process.execPath, [cli, "--markdown", "--out", outMarkdown, cleanExample], { encoding: "utf8" })
+		const mdContent = readFileSync(outMarkdown, "utf8")
+		assert.equal(mdContent.at(-1), "\n", "Markdown output file must end with a newline")
+		assert.notEqual(mdContent.at(-2), "\n", "Markdown output file must not end with a blank line")
+	} finally {
+		rmSync(dir, { recursive: true, force: true })
+	}
+})
