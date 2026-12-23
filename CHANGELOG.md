@@ -6,7 +6,11 @@ published.
 
 ## [Unreleased]
 
-No unreleased changes.
+### Fixed
+
+- Config validation now rejects Rust strict and reserved keywords (such as
+  `enum`, `type`, `self`, `Self`, `crate`, `super` and `gen`) and a lone `_`
+  as `ranges` keys, since they can never name an enum.
 
 ## [0.2.0] - 2026-11-29
 
